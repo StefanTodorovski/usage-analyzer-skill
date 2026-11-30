@@ -87,8 +87,13 @@ event, an event with exactly as many "people" as accounts. Then:
 
 **The event log is rarely the only source.** Most products also record usage in their ordinary
 tables: who-created and when-created columns on the things people make, and status dates on things
-that move through stages (sent, viewed, accepted, declined, completed). Before deciding what the
-data cannot show, search the schema for those columns and add them to the pull:
+that move through stages (sent, viewed, accepted, declined, completed).
+
+Use them to fill gaps, not by default. Where an analytics tool or event log already records the
+product's core actions (creating, sending, submitting), that is the source and the tables are not
+needed. Go to the tables only for what the main source lacks: list the core actions from the code,
+tick the ones the main source has an event for, and pull the rest from the tables. Never count the
+same action from both. Then:
 
 - Each created row is an event: "made a <thing>", by that person, on that day. This is usually the
   only record of the product's core work (creating, uploading, submitting), which a log of clicks or
