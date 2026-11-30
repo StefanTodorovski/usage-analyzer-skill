@@ -85,6 +85,23 @@ event, an event with exactly as many "people" as accounts. Then:
   fail, it returns wrong companies.
 - An event keyed by company counts companies, not people. Say so on the chart.
 
+**The event log is rarely the only source.** Most products also record usage in their ordinary
+tables: who-created and when-created columns on the things people make, and status dates on things
+that move through stages (sent, viewed, accepted, declined, completed). Before deciding what the
+data cannot show, search the schema for those columns and add them to the pull:
+
+- Each created row is an event: "made a <thing>", by that person, on that day. This is usually the
+  only record of the product's core work (creating, uploading, submitting), which a log of clicks or
+  audited actions often leaves out.
+- Check what each who-created column points at (follow the foreign key) and map it to the same
+  person id as the event log, so one person is not counted twice. Some tables have two such columns
+  for two kinds of actor.
+- Status dates on one row give a funnel for free: of the things started in the period, the share
+  that reached each later stage. Count things here, not people, and remember the newest ones have
+  had less time.
+- A single "last updated" or "viewed on" column holds one moment, not a history. Do not count it as
+  events.
+
 **Note what the source cannot show.** For each row of the model with no column behind it, write
 "not recorded" in the profile. A log of named actions (an audit trail, a table of business events)
 has no views, visits, time, flows or errors; that changes what the report can be, see step 2.
@@ -287,4 +304,5 @@ give the person the file with the three most important findings in the message.
 | Proposing to add tracking the product already has | Read the profile; name the specific control that is missing a label |
 | "Add analytics" as a proposal | Name each event, what triggers it and its properties; follow the naming the product already uses; carry the person id and the account id; no names, emails or free text in properties; one wrapper, not calls scattered through components |
 | Counting sign-ins as active users | Count people who did the value action; show sign-ins beside it |
+| Saying something is "not recorded" after checking only the event log | Search the tables for who-created, when-created and status-date columns first |
 | Calling a feature unused when its event is never written | Search for the writer first; dead tracking goes under gaps |
